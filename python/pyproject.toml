@@ -1,0 +1,34 @@
+[project]
+name = "hackathon-client"
+version = "0.1.0"
+description = "Langfuse × Kuro hackathon starter client"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.15.0",
+    "fastapi>=0.165.0",
+    "httpx2>=2.17.0",
+    "openai>=3.61.0",
+    "python-multipart>=0.0.34",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+start = "client.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "client"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.115",
+]
+
+[tool.ruff]
+line-length = 120

@@ -1,0 +1,1 @@
+- use uv (`uv add`, `uv run`) instead of pip, poetry or a manual venv

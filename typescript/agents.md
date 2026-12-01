@@ -1,0 +1,1 @@
+- use bun instead of other node base package managers

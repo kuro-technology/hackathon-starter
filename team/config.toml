@@ -1,0 +1,6 @@
+[team]
+name = "my team name test"
+iconPath = "team_icon.png" # absolute, or relative to this folder (team/)
+
+[settings]
+server = "https://hackathon.kuro.technology"

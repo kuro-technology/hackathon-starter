@@ -1,0 +1,18 @@
+# your team key lives here: never commit it
+.env
+.env.local
+.env.*.local
+
+# dependencies and caches
+node_modules
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+*.tsbuildinfo
+
+# logs and editors
+*.log
+.idea
+.vscode
+.DS_Store
