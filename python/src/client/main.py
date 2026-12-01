@@ -10,7 +10,7 @@ from fastapi import FastAPI, Form, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import Field, TypeAdapter
 
-from client.heartbeat import CLIENT_DIR, CONFIG, run_heartbeat
+from client.heartbeat import CLIENT_DIR, CONFIG, require_team_name, run_heartbeat
 from client.llm import with_request_id
 from client.poll import run_polling
 from client.solve import solve
@@ -55,7 +55,8 @@ async def upload(file: UploadFile, request_id: Annotated[str, Form(min_length=1)
 
 
 def main() -> None:
-    # shortcut: the port is free when picked but could be taken before uvicorn binds it; just restart if that happens.
+    require_team_name(CONFIG)
+    # The port is free when picked but could be taken before uvicorn binds it; just restart if that happens.
     with socket.socket() as s:
         s.bind(("", 0))
         port = s.getsockname()[1]

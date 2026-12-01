@@ -6,7 +6,7 @@ import { receiveApiKey } from "./helper/api-key";
 await receiveApiKey(); // 🔑 if LANGFUSE_GATEWAY_KEY is missing: gets your team's key from the hackathon server and saves it in .env
 
 // Every model call goes through the Langfuse AI Gateway with your team key, which records what each call costs.
-// Calls made while answering an /upload are tagged with that drawing's request id, so their cost counts for it.
+// Calls made while answering a drawing are tagged with its request id, so their cost counts for that drawing.
 const GATEWAY_URL = "https://gateway.cloud.langfuse.com";
 if (!process.env.LANGFUSE_GATEWAY_KEY) console.log("⚠️  LANGFUSE_GATEWAY_KEY is not set: your team key goes in .env");
 // Without a key the SDKs won't even start, so the server keeps running and only model calls fail.

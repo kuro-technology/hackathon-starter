@@ -1,3 +1,4 @@
+import "./helper/team-name"; // first, so nothing starts without a team name
 import { serve } from "bun";
 import hackathonConfig from "../../team/config.toml";
 import { startHeartbeat } from "./helper/heartbeat";

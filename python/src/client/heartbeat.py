@@ -20,6 +20,12 @@ def server_url(config: dict[str, Any]) -> str:
     return server if "://" in server else f"http://{server}"
 
 
+def require_team_name(config: dict[str, Any]) -> None:
+    """The server tells teams apart by name alone, so without one every request would fail: stop right away instead."""
+    if not str(config.get("team", {}).get("name", "")).strip():
+        raise SystemExit("❌ Set your team name in team/config.toml (pick one no other team uses), then start again.")
+
+
 def _http() -> httpx2.Client:
     return httpx2.Client(timeout=5)
 
@@ -34,6 +40,7 @@ def receive_api_key() -> None:
     # .env is only loaded once uvicorn starts, so look in the file too.
     if os.environ.get("LANGFUSE_GATEWAY_KEY") or (in_file and in_file[1].strip()):
         return
+    require_team_name(CONFIG)
     try:
         with _http() as http:
             res = http.post(f"{server_url(CONFIG)}/api-key", data={"name": CONFIG["team"]["name"]})

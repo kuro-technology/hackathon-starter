@@ -13,7 +13,7 @@ from client.heartbeat import receive_api_key
 receive_api_key()  # 🔑 if LANGFUSE_GATEWAY_KEY is missing: gets your team's key from the hackathon server and saves it in .env
 
 # Every model call goes through the Langfuse AI Gateway with your team key, which records what each call costs.
-# Calls made while answering an /upload are tagged with that drawing's request id, so their cost counts for it.
+# Calls made while answering a drawing are tagged with its request id, so their cost counts for that drawing.
 GATEWAY_URL = "https://gateway.cloud.langfuse.com"
 if not os.environ.get("LANGFUSE_GATEWAY_KEY"):
     print("⚠️  LANGFUSE_GATEWAY_KEY is not set: your team key goes in .env")
